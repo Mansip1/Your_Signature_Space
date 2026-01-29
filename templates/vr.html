@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>360° Experience | Your Signature Space</title>
+
+    <!-- A-Frame Library -->
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            background: black;
+        }
+
+        .vr-title {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            color: #d4af7a;
+            font-family: serif;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="vr-title">
+    360° Interior Experience
+</div>
+
+<a-scene>
+    <a-sky src="{{ url_for('static', filename='vr/bedroom_360.jpg') }}"
+           rotation="0 -90 0">
+    </a-sky>
+</a-scene>
+
+</body>
+</html>

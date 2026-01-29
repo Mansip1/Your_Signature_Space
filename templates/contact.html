@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="contact-section">
+
+  <div class="contact-left reveal">
+    <h2>Let’s Create Your Signature Space</h2>
+    <p>
+      Have a project in mind? Whether it's a home, workspace, or commercial interior,
+      we’d love to hear your vision and bring it to life.
+    </p>
+
+    <div class="contact-details">
+      <p><span>📍</span> India</p>
+      <p><span>✉️</span> yoursignaturespace01@gmail.com</p>
+      <p><span>📞</span> +91 9575625352</p>
+    </div>
+  </div>
+
+  <div class="contact-right reveal">
+{% if success %}
+<p style="color:#e6c9a8; margin-bottom:20px;">
+✨ Thank you! Your enquiry has been received.
+</p>
+{% endif %}
+
+ 
+<div class="contact-wrapper">
+  <h2>Let’s Create Something Beautiful</h2>
+  <p class="subtitle">Have a project in mind? Drop your details below.</p>
+
+  <form method="POST" action="/contact" class="contact-form">
+
+    <div class="form-group">
+      <input type="text" name="name" required>
+      <label>Your Name</label>
+    </div>
+
+    <div class="form-group">
+      <input type="email" name="email" required>
+      <label>Your Email</label>
+    </div>
+
+    <div class="form-group">
+      <input type="text" name="subject" required>
+      <label>Subject</label>
+    </div>
+
+    <div class="form-group textarea">
+      <textarea name="message" required></textarea>
+      <label>Your Message</label>
+    </div>
+
+    <button type="submit" class="send-btn">
+      Send Enquiry →
+    </button>
+
+  </form>
+</div>
+
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <h1>Your Signature Space</h1>
+        <h2>Thoughtful Interiors. Timeless Design.</h2>
+
+        <div class="hero-buttons">
+            <a href="/portfolio" class="btn-gold">View Portfolio</a>
+            <a href="/contact" class="btn-outline">Get In Touch</a>
+            <a href="/vr" class="btn-outline">360° V/R </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- OWNER SECTION -->
+<section class="owner-section">
+    <div class="owner-container">
+
+        <img src="{{ url_for('static', filename='images/owner.jpg') }}" class="owner-img">
+
+        <div class="owner-text">
+            <h2>Yashwant Sawner</h2>
+            <h4>Founder & Interior Designer</h4>
+            <p>
+                Designing thoughtful interiors that balance aesthetics, comfort,
+                and individuality. Each project is personally curated to reflect
+                the client’s lifestyle and vision.
+            </p>
+
+            <a href="/about" class="btn-outline">Know More</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- PORTFOLIO PREVIEW -->
+<section class="portfolio-preview">
+  <h2>Portfolio Highlights</h2>
+
+  <div class="slider-container">
+    <div class="slider-track">
+      {% for img in highlights %}
+      <div class="slide">
+              <img src="{{ url_for('static', filename=img) }}">
+</div>
+<div class="slide">
+  <img src="{{ url_for('static', filename='uploads/renders/H1.jpg') }}">
+</div>
+
+      {% endfor %}
+
+      <!-- duplicate for seamless loop -->
+      {% for img in highlights %}
+      <div class="slide">
+        <img src="{{ url_for('static', filename=img) }}">
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <a href="/portfolio" class="portfolio-btn">View Full Portfolio</a>
+</section>
+{% endblock %}
